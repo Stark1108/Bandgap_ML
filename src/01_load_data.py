@@ -22,4 +22,3 @@ plt.title("Distribution of experimental band gaps")
 plt.savefig(ROOT / "figures" / "gap_distribution.png", dpi=200, bbox_inches="tight")
 plt.close()
 
-
