@@ -19,34 +19,35 @@ from sklearn.neural_network import MLPRegressor
 from sklearn.metrics import r2_score, root_mean_squared_error
 from sklearn.model_selection import train_test_split
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).parent.parent
 def main():
 
     df = pd.read_pickle(ROOT/"Data"/"features.pkl")
     y = df["gap expt"]
     x = df.drop(columns=["composition", "gap expt"])
 
-    x_train,x_test, y_train, y_test = train_test_split(x,y,test_size=0.2, random_state=42)
+    x_train,x_test, y_train, y_test = train_test_split(x,y,test_size=0.5, random_state=42)
 
     models = {"Linear Regression":LinearRegression(),
               "Random forest":RandomForestRegressor(n_estimators=100,random_state=42, n_jobs=-1),
-              "Gradient Boosting": GradientBoostingRegressor(n_estimators=100, loss="squared_error", random_state=42)}
-    rows =[]
+              "Gradient Boosting": GradientBoostingRegressor(random_state=42)}
+    metrics =[]
     predictions = {}
     for name, model in models.items():
         print (f"Training {name}...")
         model.fit(x_train,y_train)
         pred = model.predict(x_test)
         predictions[name]=pred
-        rows.append(
+        metrics.append(
             {
                 "Model": name,
                 "R2 score": r2_score(y_test, pred),
                 "RMSE": root_mean_squared_error(y_test,pred)
             }
         )
-    print("predictions:",predictions)
-    print("Error metrics:",rows)
+    error_metrics = pd.DataFrame(metrics).round(3)
+    print(error_metrics.to_string(index=False))
+    error_metrics.to_csv(ROOT/"results"/"Error_metrics_comparison.csv",index=False)
 
 if __name__ == "__main__":
     main()

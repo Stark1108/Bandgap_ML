@@ -15,7 +15,7 @@ non_metals = (df["gap expt"]!=0).sum()
 print(f" Non_metals: {non_metals} Percentage: {100 * non_metals/len(df):.2f}%")
 
 #saving the data and plotting for visualisation
-df.to_pickle(ROOT / "data" / "raw.pkl")
+df.to_pickle(ROOT / "Data" / "raw.pkl")
 fig,ax = plt.subplots(figsize = (7,4))
 plt.hist(df["gap expt"], bins=60, edgecolor="black")
 plt.xlabel("Experimental band gap (eV)")
